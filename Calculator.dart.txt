@@ -1,0 +1,41 @@
+import 'dart:io';
+
+double add(double x, double y) => x + y;
+double subtract(double x, double y) => x - y;
+double multiply(double x, double y) => x * y;
+String divide(double x, double y) {
+  if (y != 0) {
+    return (x / y).toString();
+  } else {
+    return "Error: Cannot divide by zero.";
+  }
+}
+
+void main() {
+  print("Select operation:");
+  print("1. Add (+)");
+  print("2. Subtract (-)");
+  print("3. Multiply (*)");
+  print("4. Divide (/)");
+
+  stdout.write("Enter choice (1/2/3/4): ");
+  String? choice = stdin.readLineSync();
+
+  stdout.write("Enter first number: ");
+  double num1 = double.parse(stdin.readLineSync()!);
+
+  stdout.write("Enter second number: ");
+  double num2 = double.parse(stdin.readLineSync()!);
+
+  if (choice == '1') {
+    print("Result: ${add(num1, num2)}");
+  } else if (choice == '2') {
+    print("Result: ${subtract(num1, num2)}");
+  } else if (choice == '3') {
+    print("Result: ${multiply(num1, num2)}");
+  } else if (choice == '4') {
+    print("Result: ${divide(num1, num2)}");
+  } else {
+    print("Invalid input");
+  }
+}
